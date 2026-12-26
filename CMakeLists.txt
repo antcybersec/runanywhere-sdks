@@ -364,6 +364,10 @@ if(RAC_BUILD_TESTS)
         endfunction()
         rac_add_llamacpp_unit_test(llamacpp_chat_format engines/llamacpp/chat_format.cpp)
         rac_add_llamacpp_unit_test(llamacpp_decision_prompt)
+        rac_add_llamacpp_unit_test(llamacpp_sampling_options)
+        # llamacpp_backend.h (TextGenerationRequest) includes common/ from engines/.
+        target_include_directories(test_llamacpp_sampling_options PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/engines)
     endif()
     # Reranking primitive (RAC_PRIMITIVE_RERANK, ABI v8) contract test. Backend-
     # neutral: it registers an in-test fake rerank engine, so it needs only
